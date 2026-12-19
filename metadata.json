@@ -1,0 +1,6 @@
+{
+  "name": "MangaKula",
+  "description": "Aplikasi pembaca komik manga modern bergaya Liquid Glass dengan MangaDex API, filter bahasa & genre, bookmark favorit, dan mode baca offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

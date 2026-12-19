@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna MangaKula termasuk foto profil, deskripsi maksimal 120 kata, dan Top 3 manga favorit.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID pemilik profil."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nama tampilan pengguna."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email pengguna (privat, hanya dapat dibaca pemilik)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "Deskripsi singkat tentang diri pengguna, maksimal 120 kata."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "URL foto profil bawaan akun Google."
+        },
+        "photoBase64": {
+          "type": "string",
+          "description": "Foto profil terkompresi dalam format JPEG Base64 yang diunggah pengguna."
+        },
+        "topMangaIds": {
+          "type": "array",
+          "description": "Daftar maksimal 3 ID manga dari MangaDex."
+        },
+        "topMangaTitles": {
+          "type": "array",
+          "description": "Daftar maksimal 3 judul manga favorit."
+        },
+        "topMangaCovers": {
+          "type": "array",
+          "description": "Daftar maksimal 3 URL sampul manga favorit."
+        },
+        "topMangaLangs": {
+          "type": "array",
+          "description": "Daftar maksimal 3 kode bahasa asli manga favorit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen (wajib ditulis dengan FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (wajib ditulis dengan FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "bio", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Dokumen profil privat milik pengguna terautentikasi."
+    }
+  }
+}
